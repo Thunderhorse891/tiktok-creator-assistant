@@ -6,6 +6,8 @@ const guardrails = [
   "Anchor stories in Central Texas land, local relationships, and restorative rural hospitality."
 ];
 
+const defaultPhotoAnchor = "Reference the creator's provided smiling golden-hour car portrait as the recurring visual identity for Still Haven updates.";
+
 const goals = [
   "Build donor trust",
   "Invite local support",
@@ -100,7 +102,14 @@ function fillSelect(id, options) {
   });
 }
 
+function getPhotoAnchor() {
+  const photoNotes = $("photoNotes").value.trim();
+  return photoNotes.length ? photoNotes : defaultPhotoAnchor;
+}
+
 function initialRender() {
+  $("photoNotes").value = defaultPhotoAnchor;
+
   guardrails.forEach((rule) => {
     const li = document.createElement("li");
     li.textContent = rule;
@@ -127,12 +136,14 @@ function createPlan() {
   const audience = $("audienceSelect").value;
   const angle = $("angleSelect").value;
   const format = $("formatSelect").value;
+  const photoAnchor = getPhotoAnchor();
 
   const plan = `
     <strong>Concept:</strong> ${angle} for ${audience}.<br>
     <strong>Format:</strong> ${format}.<br>
     <strong>Story arc:</strong> Open with one concrete moment from the property, show one real development detail, then close with what Phase 1 unlocks next.<br>
     <strong>Primary goal:</strong> ${goal}.<br>
+    <strong>Photo anchor:</strong> ${photoAnchor}<br>
     <strong>CTA:</strong> ${ctaByGoal[goal]}
   `;
 
@@ -145,14 +156,16 @@ function createWritingSet() {
   const angle = $("angleSelect").value;
   const tone = $("toneSelect").value;
   const length = $("lengthSelect").value;
+  const photoAnchor = getPhotoAnchor();
 
   const hook = `"This is where Phase 1 stands today at Still Haven in Central Texas."`;
 
-  const caption = `Still Haven is a veteran-owned rural hospitality project in development. This update focuses on ${angle.toLowerCase()} and what the first silo activation makes possible. ${ctaByGoal[goal]} #StillHaven #CentralTexas #VeteranOwned #RuralHospitality`;
+  const caption = `Still Haven is a veteran-owned rural hospitality project in development. This update focuses on ${angle.toLowerCase()} and what the first silo activation makes possible. ${ctaByGoal[goal]} Visual continuity note: ${photoAnchor} #StillHaven #CentralTexas #VeteranOwned #RuralHospitality`;
 
   const script = [
     `Hook (0-3s): ${hook}`,
     `Middle (3-${length.includes("15") ? "10" : "25"}s): Explain one visible detail tied to ${angle.toLowerCase()} and why it matters for ${audience.toLowerCase()}.`,
+    `Visual direction: Include the same creator portrait style as recurring identity. ${photoAnchor}`,
     `Close: Reaffirm that Still Haven is in development, highlight current Phase 1 focus, and deliver CTA: "${ctaByGoal[goal]}"`,
     `Tone cue: ${tone}.`
   ];
@@ -166,6 +179,7 @@ function createWritingSet() {
 
 function createCalendar() {
   const tbody = $("calendarTable").querySelector("tbody");
+  const photoAnchor = getPhotoAnchor();
   tbody.innerHTML = "";
 
   weeklyThemes.forEach((theme, i) => {
@@ -175,7 +189,7 @@ function createCalendar() {
       ? "If meaningful, support Phase 1 via link in bio."
       : "Follow for next update from the property.";
 
-    tr.innerHTML = `<td>${theme.split(":")[0]}</td><td>${theme.split(":")[1].trim()}</td><td>${concept}</td><td>${cta}</td>`;
+    tr.innerHTML = `<td>${theme.split(":")[0]}</td><td>${theme.split(":")[1].trim()}</td><td>${concept}</td><td>${cta}</td><td>${photoAnchor}</td>`;
     tbody.appendChild(tr);
   });
 }
@@ -183,6 +197,11 @@ function createCalendar() {
 $("planBtn").addEventListener("click", createPlan);
 $("generateBtn").addEventListener("click", createWritingSet);
 $("calendarBtn").addEventListener("click", createCalendar);
+$("photoNotes").addEventListener("input", () => {
+  createPlan();
+  createWritingSet();
+  createCalendar();
+});
 
 initialRender();
 createPlan();

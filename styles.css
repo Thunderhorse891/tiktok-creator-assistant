@@ -90,6 +90,15 @@ select {
   background: #fffcf7;
 }
 
+textarea {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.55rem;
+  background: #fffcf7;
+  resize: vertical;
+}
+
 .btn {
   margin-top: 0.9rem;
   border: none;
