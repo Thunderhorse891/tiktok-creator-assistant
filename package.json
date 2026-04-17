@@ -1,0 +1,19 @@
+{
+  "name": "stillhaven-video-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check": "node --check lib/generator.js && node --check lib/scoring.js && node --check lib/fs-store.js"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.231",
+    "@remotion/renderer": "4.0.231",
+    "next": "15.2.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.231"
+  }
+}
