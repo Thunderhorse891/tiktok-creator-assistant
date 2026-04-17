@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Still Haven TikTok Video Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="shell hero">
+      <div>
+        <p class="eyebrow">The Silos at Still Haven · Central Texas</p>
+        <h1>TikTok Video Assistant MVP</h1>
+        <p class="lede">
+          Planning + generation workspace with manual Trend Lab guidance and approval-gated content workflow.
+        </p>
+      </div>
+      <a class="support-link" href="https://gofund.me/683028d48" target="_blank" rel="noreferrer">Support Phase 1</a>
+    </header>
+
+    <main class="shell app-grid">
+      <section class="panel">
+        <h2>Global Inputs</h2>
+        <div class="grid cols-2">
+          <label>Posting target / week<input id="weeklyTarget" type="number" min="1" max="30" value="5" /></label>
+          <label>Creator photo anchor (always included)<textarea id="photoAnchor" rows="3"></textarea></label>
+        </div>
+      </section>
+
+      <section class="panel" id="dashboard">
+        <h2>Dashboard</h2>
+        <div id="kpiCards" class="kpi-grid"></div>
+        <div class="grid cols-2">
+          <article class="subpanel"><h3>Workflow Warnings</h3><ul id="warningList" class="list"></ul></article>
+          <article class="subpanel"><h3>Upcoming (next 10)</h3><ul id="upcomingList" class="list"></ul></article>
+          <article class="subpanel"><h3>Recent Posted (last 8)</h3><ul id="recentList" class="list"></ul></article>
+          <article class="subpanel"><h3>Draft + Review Queue</h3><ul id="draftList" class="list"></ul></article>
+        </div>
+      </section>
+
+      <section class="panel" id="libraryPanel">
+        <h2>Content Library</h2>
+        <div class="grid cols-5 compact">
+          <label>Bucket<select id="filterBucket"></select></label>
+          <label>Status<select id="filterStatus"></select></label>
+          <label>Audience<select id="filterAudience"></select></label>
+          <label>Role<select id="filterRole"></select></label>
+          <label>Asset<select id="filterAsset"></select></label>
+        </div>
+        <div class="actions-row">
+          <button id="exportJsonBtn" class="btn">Export Filtered JSON</button>
+          <button id="exportCsvBtn" class="btn ghost">Export Filtered CSV</button>
+          <span id="libraryCount" class="muted"></span>
+        </div>
+        <div class="table-wrap">
+          <table id="libraryTable">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Bucket</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Approval</th>
+                <th>Planned</th>
+                <th>Posted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <article id="ideaDetail" class="result">Select “View” to inspect full content metadata and scoring.</article>
+      </section>
+
+      <section class="panel" id="plannerPanel">
+        <h2>Planner / Calendar</h2>
+        <div class="grid cols-2">
+          <article class="subpanel"><h3>Week View</h3><ul id="weekPlan" class="list"></ul></article>
+          <article class="subpanel"><h3>Month View (next 30 days)</h3><ul id="monthPlan" class="list"></ul></article>
+        </div>
+        <h3>Workflow Board</h3>
+        <div id="statusBoard" class="board"></div>
+      </section>
+
+      <section class="panel" id="hookPanel">
+        <h2>Hook Generator</h2>
+        <p class="muted">Uses manual Trend Lab entries only. No live trend feed connected.</p>
+        <div class="grid cols-4 compact">
+          <label>Bucket<select id="genBucket"></select></label>
+          <label>Audience<select id="genAudience"></select></label>
+          <label>Role<select id="genRole"></select></label>
+          <label>Emotional tone<select id="genMood"></select></label>
+        </div>
+        <button id="generateHookBtn" class="btn">Generate Hooks</button>
+        <div id="hookOutput" class="stack"></div>
+      </section>
+
+      <section class="panel" id="captionPanel">
+        <h2>Caption Generator</h2>
+        <div class="grid cols-3 compact">
+          <label>Objective<select id="genObjective"></select></label>
+          <label>Asset type<select id="genAsset"></select></label>
+          <label>Length<select id="genLength"></select></label>
+        </div>
+        <button id="generateCaptionBtn" class="btn">Generate Captions + CTA</button>
+        <div id="captionOutput" class="stack"></div>
+      </section>
+
+      <section class="panel" id="voiceoverPanel">
+        <h2>Voiceover Script Generator</h2>
+        <button id="generateVoiceoverBtn" class="btn">Generate Voiceover Script</button>
+        <div id="voiceoverOutput" class="stack"></div>
+      </section>
+
+      <section class="panel" id="trendPanel">
+        <h2>Trend Lab (Manual Patterns)</h2>
+        <p class="muted">Manual guidance patterns only. This app does not claim real-time TikTok trend access.</p>
+        <div class="table-wrap">
+          <table id="trendTable">
+            <thead>
+              <tr>
+                <th>Trend Phrase</th>
+                <th>Hook Style</th>
+                <th>Emotion</th>
+                <th>Pacing</th>
+                <th>Why it works</th>
+                <th>Opening line</th>
+                <th>Tags</th>
+                <th>Fit</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell footer">Planning + draft workflow only. No automatic rendering, scheduling, or publishing.</footer>
+    <script src="app.js"></script>
+  </body>
+</html>
