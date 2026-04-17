@@ -7,112 +7,143 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="shell header-card">
+    <header class="shell hero">
       <div>
         <p class="eyebrow">The Silos at Still Haven · Central Texas</p>
-        <h1>TikTok Video Assistant</h1>
+        <h1>TikTok Video Assistant MVP</h1>
         <p class="lede">
-          A planning and writing workspace for a veteran-owned rural hospitality project in development.
-          Keep content grounded, credible, and focused on the Phase 1 silo activation.
+          Editorial planning workspace for a veteran-owned rural hospitality project in development.
+          Phase 1-first messaging, premium tone, and repeatable content operations.
         </p>
       </div>
-      <a class="support-link" href="https://gofund.me/683028d48" target="_blank" rel="noreferrer">
-        Support Phase 1
-      </a>
+      <a class="support-link" href="https://gofund.me/683028d48" target="_blank" rel="noreferrer">Support Phase 1</a>
     </header>
 
-    <main class="shell layout">
-      <section class="card">
-        <h2>Creator Photo Anchor</h2>
-        <p class="muted">
-          This instruction is always included in every generated concept, script, and posting plan so your visual identity stays consistent.
-        </p>
-        <label>
-          Photo Reference Notes
-          <textarea id="photoNotes" rows="3"></textarea>
-        </label>
-      </section>
-
-      <section class="card">
-        <h2>Brand Guardrails</h2>
-        <ul class="checklist" id="guardrails"></ul>
-      </section>
-
-      <section class="card">
-        <h2>1) Concept Planner</h2>
+    <main class="shell app-grid">
+      <section class="panel">
+        <h2>Global Inputs</h2>
         <div class="grid cols-2">
           <label>
-            Content Goal
-            <select id="goalSelect"></select>
+            Posting target / week
+            <input id="weeklyTarget" type="number" min="1" max="30" value="5" />
           </label>
           <label>
-            Audience Segment
-            <select id="audienceSelect"></select>
-          </label>
-          <label>
-            Content Angle
-            <select id="angleSelect"></select>
-          </label>
-          <label>
-            Video Format
-            <select id="formatSelect"></select>
+            Creator photo anchor (always included)
+            <textarea id="photoAnchor" rows="3"></textarea>
           </label>
         </div>
-        <button id="planBtn" class="btn">Generate Concept Plan</button>
-        <article class="result" id="planOutput"></article>
       </section>
 
-      <section class="card">
-        <h2>2) Hook, Caption, and Script Builder</h2>
+      <section class="panel" id="dashboard">
+        <h2>Dashboard</h2>
+        <div id="kpiCards" class="kpi-grid"></div>
         <div class="grid cols-2">
-          <label>
-            Tone Style
-            <select id="toneSelect"></select>
-          </label>
-          <label>
-            Video Length
-            <select id="lengthSelect"></select>
-          </label>
+          <article class="subpanel">
+            <h3>Warnings</h3>
+            <ul id="warningList" class="list"></ul>
+          </article>
+          <article class="subpanel">
+            <h3>Upcoming (next 10)</h3>
+            <ul id="upcomingList" class="list"></ul>
+          </article>
+          <article class="subpanel">
+            <h3>Recent Posted (last 8)</h3>
+            <ul id="recentList" class="list"></ul>
+          </article>
+          <article class="subpanel">
+            <h3>Draft Queue</h3>
+            <ul id="draftList" class="list"></ul>
+          </article>
         </div>
-        <button id="generateBtn" class="btn">Generate Writing Set</button>
-        <div class="result stack" id="writingOutput"></div>
       </section>
 
-      <section class="card">
-        <h2>3) Weekly Posting Plan</h2>
-        <p class="muted">
-          Builds a realistic 7-day cadence centered on project updates, trust-building, and local connection.
-        </p>
-        <button id="calendarBtn" class="btn">Build 7-Day Plan</button>
+      <section class="panel" id="libraryPanel">
+        <h2>Content Library</h2>
+        <div class="grid cols-4 compact">
+          <label>Bucket<select id="filterBucket"></select></label>
+          <label>Status<select id="filterStatus"></select></label>
+          <label>Audience<select id="filterAudience"></select></label>
+          <label>Asset Type<select id="filterAsset"></select></label>
+        </div>
+        <div class="actions-row">
+          <button id="exportJsonBtn" class="btn">Export Filtered JSON</button>
+          <button id="exportCsvBtn" class="btn ghost">Export Filtered CSV</button>
+          <span id="libraryCount" class="muted"></span>
+        </div>
         <div class="table-wrap">
-          <table id="calendarTable">
+          <table id="libraryTable">
             <thead>
               <tr>
-                <th>Day</th>
-                <th>Theme</th>
-                <th>Video Concept</th>
-                <th>CTA</th>
-                <th>Photo Anchor</th>
+                <th>Title</th>
+                <th>Bucket</th>
+                <th>Audience</th>
+                <th>Objective</th>
+                <th>Status</th>
+                <th>Planned</th>
+                <th>Posted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <article id="ideaDetail" class="result">Select “View” to inspect full content metadata.</article>
+      </section>
+
+      <section class="panel" id="plannerPanel">
+        <h2>Calendar & Board Planner</h2>
+        <div class="grid cols-2">
+          <article class="subpanel">
+            <h3>Week View</h3>
+            <ul id="weekPlan" class="list"></ul>
+          </article>
+          <article class="subpanel">
+            <h3>Month View (next 30 days)</h3>
+            <ul id="monthPlan" class="list"></ul>
+          </article>
+        </div>
+        <h3>Status Board</h3>
+        <div id="statusBoard" class="board"></div>
+      </section>
+
+      <section class="panel" id="generatorPanel">
+        <h2>Hook · Caption · Voiceover Generator</h2>
+        <p class="muted">Trend Lab is manual-first. No live TikTok trend claims are made in this tool.</p>
+        <div class="grid cols-3 compact">
+          <label>Bucket<select id="genBucket"></select></label>
+          <label>Audience<select id="genAudience"></select></label>
+          <label>Mood<select id="genMood"></select></label>
+          <label>Objective<select id="genObjective"></select></label>
+          <label>Length<select id="genLength"></select></label>
+          <label>Asset type<select id="genAsset"></select></label>
+        </div>
+        <button id="generateIdeaBtn" class="btn">Generate Idea Pack</button>
+        <div id="generatedOutput" class="stack"></div>
+      </section>
+
+      <section class="panel" id="trendPanel">
+        <h2>Trend Lab (Manual Entries)</h2>
+        <p class="muted">Seeded patterns can later be replaced/extended with automated ingestion.</p>
+        <div class="table-wrap">
+          <table id="trendTable">
+            <thead>
+              <tr>
+                <th>Trend Phrase</th>
+                <th>Hook Style</th>
+                <th>Emotional Angle</th>
+                <th>Pacing</th>
+                <th>Format</th>
+                <th>Still Haven Fit</th>
+                <th>Tags</th>
               </tr>
             </thead>
             <tbody></tbody>
           </table>
         </div>
       </section>
-
-      <section class="card">
-        <h2>Seeded Starter Library</h2>
-        <p class="muted">Use these as quick starts for filming and scripting sessions.</p>
-        <div id="library" class="stack"></div>
-      </section>
     </main>
 
-    <footer class="shell footer">
-      <p>
-        Built for The Silos at Still Haven · keep language accurate to a project in development and Phase 1 focus.
-      </p>
-    </footer>
-
+    <footer class="shell footer">Built for Still Haven · grounded, phase-accurate, non-hype storytelling.</footer>
     <script src="app.js"></script>
   </body>
 </html>
