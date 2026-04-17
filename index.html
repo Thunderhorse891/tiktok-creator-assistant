@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Still Haven TikTok Video Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="shell header-card">
+      <div>
+        <p class="eyebrow">The Silos at Still Haven · Central Texas</p>
+        <h1>TikTok Video Assistant</h1>
+        <p class="lede">
+          A planning and writing workspace for a veteran-owned rural hospitality project in development.
+          Keep content grounded, credible, and focused on the Phase 1 silo activation.
+        </p>
+      </div>
+      <a class="support-link" href="https://gofund.me/683028d48" target="_blank" rel="noreferrer">
+        Support Phase 1
+      </a>
+    </header>
+
+    <main class="shell layout">
+      <section class="card">
+        <h2>Brand Guardrails</h2>
+        <ul class="checklist" id="guardrails"></ul>
+      </section>
+
+      <section class="card">
+        <h2>1) Concept Planner</h2>
+        <div class="grid cols-2">
+          <label>
+            Content Goal
+            <select id="goalSelect"></select>
+          </label>
+          <label>
+            Audience Segment
+            <select id="audienceSelect"></select>
+          </label>
+          <label>
+            Content Angle
+            <select id="angleSelect"></select>
+          </label>
+          <label>
+            Video Format
+            <select id="formatSelect"></select>
+          </label>
+        </div>
+        <button id="planBtn" class="btn">Generate Concept Plan</button>
+        <article class="result" id="planOutput"></article>
+      </section>
+
+      <section class="card">
+        <h2>2) Hook, Caption, and Script Builder</h2>
+        <div class="grid cols-2">
+          <label>
+            Tone Style
+            <select id="toneSelect"></select>
+          </label>
+          <label>
+            Video Length
+            <select id="lengthSelect"></select>
+          </label>
+        </div>
+        <button id="generateBtn" class="btn">Generate Writing Set</button>
+        <div class="result stack" id="writingOutput"></div>
+      </section>
+
+      <section class="card">
+        <h2>3) Weekly Posting Plan</h2>
+        <p class="muted">
+          Builds a realistic 7-day cadence centered on project updates, trust-building, and local connection.
+        </p>
+        <button id="calendarBtn" class="btn">Build 7-Day Plan</button>
+        <div class="table-wrap">
+          <table id="calendarTable">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Theme</th>
+                <th>Video Concept</th>
+                <th>CTA</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Seeded Starter Library</h2>
+        <p class="muted">Use these as quick starts for filming and scripting sessions.</p>
+        <div id="library" class="stack"></div>
+      </section>
+    </main>
+
+    <footer class="shell footer">
+      <p>
+        Built for The Silos at Still Haven · keep language accurate to a project in development and Phase 1 focus.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

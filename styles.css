@@ -1,0 +1,158 @@
+:root {
+  --bg: #f4f1ec;
+  --card: #fffdfa;
+  --ink: #282522;
+  --muted: #6b625b;
+  --accent: #395647;
+  --line: #ddd5cb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f7f4ef 0%, #f2ede6 100%);
+}
+
+.shell {
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+}
+
+.header-card {
+  margin-top: 2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.eyebrow {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+h1 {
+  margin: 0.35rem 0;
+}
+
+.lede {
+  margin: 0;
+  max-width: 70ch;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem auto 2rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+}
+
+.grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.cols-2 {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+label {
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+select {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.55rem;
+  background: #fffcf7;
+}
+
+.btn {
+  margin-top: 0.9rem;
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 0.9rem;
+  border-left: 4px solid var(--accent);
+  background: #fbf7f1;
+  border-radius: 6px;
+  padding: 0.8rem;
+  line-height: 1.45;
+}
+
+.stack {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.support-link {
+  white-space: nowrap;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  align-self: center;
+}
+
+.checklist {
+  margin: 0;
+  padding-left: 1.15rem;
+  line-height: 1.4;
+}
+
+.muted {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.35rem;
+}
+
+.footer {
+  margin-bottom: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .header-card {
+    flex-direction: column;
+  }
+}
