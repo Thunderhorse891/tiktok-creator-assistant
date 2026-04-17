@@ -1,356 +1,358 @@
-const STORAGE_KEY = "stillhaven_tiktok_assistant_v2";
+const STORAGE_KEY = "stillhaven_tiktok_assistant_v3";
 
-const statuses = ["idea", "drafted", "ready", "scheduled", "posted", "archived"];
+const workflowStates = ["idea", "draft", "review", "approved", "ready to produce", "produced", "posted", "archived"];
 const contentBuckets = [
   "founder story",
   "build progress",
   "property visuals",
-  "why Still Haven matters",
   "donor support ask",
   "veteran-owned business journey",
   "Central Texas storytelling",
   "peaceful cinematic content",
-  "what this place will become",
   "milestone updates",
-  "trust / credibility posts"
+  "trust / credibility posts",
+  "what this place will become"
 ];
-const audiences = ["donor", "guest", "local", "brand"]; 
-const moods = ["restorative", "credible", "quiet luxury", "grounded", "hopeful", "reflective"];
+const audienceTypes = ["donor", "guest", "local", "mixed"];
+const audienceRoles = ["donor-facing", "guest-facing", "brand-building"];
+const moods = ["calm", "restorative", "credible", "quiet luxury", "grounded", "reflective"];
 const objectives = [
   "Build donor trust",
   "Invite local support",
   "Educate future guests",
   "Document milestone progress",
-  "Explain Phase 1 funding scope",
-  "Strengthen brand credibility"
+  "Clarify Phase 1 scope",
+  "Reinforce founder credibility"
 ];
-const assetTypes = ["talking-to-camera", "b-roll montage", "drone", "walkthrough", "photo montage", "interview cut"];
+const assetTypes = ["talking-to-camera", "walkthrough", "b-roll montage", "drone", "photo montage", "interview cut"];
 const lengths = ["15 sec", "30 sec", "45 sec", "60 sec"];
 
 const donorCTAs = [
-  "If this mission resonates, support the first silo activation through the link in our bio.",
-  "Phase 1 is specific and measurable—your support helps move this milestone forward.",
-  "If you value rural healing spaces, consider backing this first build step.",
-  "Support is optional and appreciated—every contribution helps us complete Phase 1 well.",
-  "We are building carefully and transparently; if that matters to you, you can help.",
-  "If this project aligns with your values, the direct support link is available in bio.",
-  "Help us finish the first guest-ready silo with practical, grounded support.",
-  "Backing Phase 1 helps us turn planning into a real restorative stay experience.",
-  "Your support helps fund tangible items, not hype—details are shared in each update.",
-  "If you believe in veteran-owned rural hospitality, consider supporting this milestone.",
-  "We are grateful for every supporter helping us complete the first activation phase.",
-  "If this kind of place should exist, your support can help bring it into service.",
-  "Support is never pressured—only invited for those who want to be part of Phase 1.",
-  "Contributions help us keep quality high while building at an honest pace.",
-  "If you can share or support today, it meaningfully helps this first phase move forward."
+  "If this mission resonates, support Phase 1 through the link in our bio.",
+  "Phase 1 is specific and measurable—your support helps complete this milestone.",
+  "If you value rural healing spaces, consider backing this first activation step.",
+  "Support is optional and appreciated—every contribution helps us build with care.",
+  "If transparent progress matters to you, you can support this stage directly.",
+  "The support link is available for anyone who wants to help fund Phase 1.",
+  "Help us finish the first silo experience with quality and credibility.",
+  "Backing this phase helps move one practical milestone into reality.",
+  "Support helps fund tangible deliverables, not hype.",
+  "If veteran-owned projects matter to you, this is one meaningful way to help.",
+  "Thank you to everyone helping us build this first phase responsibly.",
+  "If this place should exist, your support can help us bring it forward.",
+  "No pressure—just an open invitation to support if aligned with your values.",
+  "Support lets us protect build quality while progressing steadily.",
+  "If you can share or support today, it helps Phase 1 move forward."
 ];
 
-const cinematicCaptions = [
-  "Quiet land. Honest work. One measured phase at a time.",
+const peacefulCaptions = [
+  "Quiet land. Honest work. One phase at a time.",
   "Central Texas light has a way of slowing everything down.",
-  "Not finished, but moving with intention.",
-  "The work is practical. The goal is restorative.",
-  "This is what early-stage progress looks like when done with care.",
-  "A future retreat begins with disciplined small decisions.",
-  "There is a calm that only open land can hold.",
-  "Still Haven is in development, and every step is visible.",
-  "No urgency theater—just clear milestones and steady progress.",
-  "Phase 1 is about one silo done right.",
-  "Built in public, grounded in Central Texas.",
-  "The vision is long-term. The work today is specific.",
+  "Still in development, still moving with intention.",
+  "The build is practical. The goal is restorative.",
+  "This is steady progress without overstatement.",
+  "A future retreat starts with disciplined details.",
+  "Open land, measured pace, clear milestones.",
+  "Still Haven is being built in public, one step at a time.",
+  "No urgency theater—just transparent progress.",
+  "Phase 1 means one silo activated with care.",
+  "Grounded in Central Texas and long-view purpose.",
+  "The vision is larger. Today’s work is specific.",
   "Proof over promises.",
-  "A quiet place can change how people recover and reconnect.",
+  "A quiet place can help people reset.",
   "This week’s progress, exactly as it is."
 ];
 
 const founderOpenings = [
   "I served, and now I’m building a place for restoration.",
-  "Here’s why this project exists before a single guest ever checks in.",
-  "I want to show you what progress really looks like this week.",
-  "This is not a polished launch story—it’s a build story.",
-  "What we are doing first is simple: one silo activated the right way.",
-  "Still Haven started with one clear question: where can people breathe again?",
-  "Today I’m sharing one practical update and one reason it matters.",
-  "This land is teaching us to build with patience.",
-  "I don’t want to overstate where we are, so here’s the exact status.",
-  "Veteran-owned means discipline in the build, not just in the message.",
-  "If you’ve followed from early on, this step is for you.",
-  "Here is what we secured, and what is still in front of us.",
-  "This phase matters because it creates our first real guest experience.",
+  "Before this is a destination, it has to be a disciplined build.",
+  "Here’s where Phase 1 stands right now.",
+  "This is a build story, not a launch story.",
+  "One silo first, done right.",
+  "Still Haven started with one question: where can people breathe again?",
+  "I’m sharing one practical update and why it matters.",
+  "This land keeps teaching patience and precision.",
+  "I want to be clear about exactly where we are.",
+  "Veteran-owned should mean discipline in execution.",
+  "If you’ve followed from early on, this update is for you.",
+  "Here’s what’s secured and what still needs work.",
+  "This phase matters because it creates the first real experience.",
   "We are choosing quality and honesty over speed.",
-  "Let me walk you through where the first silo stands today."
+  "Let me walk you through one key milestone today."
 ];
 
 const seededHooks = [
-  "Before anyone books here, this is what Phase 1 has to accomplish.",
-  "One silo. One clear milestone. Here’s the real update.",
-  "If you’ve wondered what your support actually builds, this is it.",
-  "This is the most important decision we made this week on-site.",
-  "Still Haven isn’t finished—and that’s exactly why this update matters.",
-  "A veteran-owned retreat starts with discipline, not decoration.",
-  "Central Texas gave us this light, now we’re earning the rest.",
-  "What makes this place restorative starts before the doors open.",
-  "Here’s what’s already secured, and what comes next for Phase 1.",
+  "Before anyone stays here, this is what Phase 1 must deliver.",
+  "One silo. One milestone. Here’s today’s real update.",
+  "If you’ve asked what support funds, this is it.",
+  "This was the most important build decision we made this week.",
+  "Still Haven is in development—this is why that matters.",
+  "Veteran-owned means discipline, not drama.",
+  "Central Texas gave us this setting; now we earn the outcome.",
+  "What makes this place restorative starts long before launch.",
+  "Here is what’s secured and what comes next.",
   "No hype, no rush—just one concrete milestone.",
-  "This clip is the difference between vision and execution.",
+  "This is where vision turns into practical execution.",
   "Why does one finished silo matter so much?",
-  "This is the quiet side of progress most people never see.",
-  "We track every step publicly; this is this week’s checkpoint.",
-  "If you care about rural healing spaces, watch this.",
-  "A short update on what has changed since last week.",
-  "This question came up often: what exactly are you funding?",
-  "A local partnership made this phase possible—here’s how.",
-  "The long-term vision is bigger, but today’s ask is specific.",
-  "Let me show you the part we refused to cut corners on."
+  "This is the quiet side of progress people rarely see.",
+  "We track each step publicly—here’s this week’s checkpoint.",
+  "If you care about healing spaces, watch this update.",
+  "A short walkthrough of what changed this week.",
+  "One common question: what exactly is funded right now?",
+  "A local partnership moved this phase forward.",
+  "The long-term vision is bigger; today’s ask is specific.",
+  "This is the part we refused to cut corners on."
 ];
 
 const trendLab = [
-  ["Show the raw process", "truth-first cold open", "credibility", "measured", "talking-to-camera", 90, "progress update, educational"],
-  ["Before/after anchor", "contrast reveal", "satisfaction", "quick start", "walkthrough", 85, "before/after, milestone updates"],
-  ["One-minute founder memo", "direct address", "trust", "steady", "talking-to-camera", 92, "founder story, donor support"],
-  ["Ambient land + sparse text", "cinematic overlay", "calm", "slow", "b-roll montage", 88, "calm cinematic, location-based"],
-  ["FAQ from comments", "question-led", "clarity", "medium", "talking-to-camera", 84, "educational, donor support"],
-  ["What changed this week", "checkpoint opener", "momentum", "medium", "walkthrough", 87, "progress update"],
-  ["What we will not overpromise", "expectation reset", "integrity", "steady", "talking-to-camera", 93, "trust / credibility posts"],
-  ["Local partner spotlight", "human story", "community", "medium", "interview cut", 82, "location-based, local storytelling"],
-  ["Quiet luxury simplicity", "minimalist reveal", "aspiration", "slow", "b-roll montage", 80, "quiet luxury, peaceful cinematic"],
-  ["Where funds go", "line-item clarity", "confidence", "steady", "talking-to-camera", 94, "donor support, educational"],
-  ["Three-frame progression", "micro narrative", "completion", "quick", "photo montage", 79, "before/after, milestone updates"],
-  ["Founder lesson learned", "reflection opener", "humility", "steady", "talking-to-camera", 90, "founder story"],
-  ["Soundscape-first reel", "audio-led", "calm", "slow", "b-roll montage", 78, "calm cinematic"],
-  ["On-site practical demo", "show don’t tell", "confidence", "medium", "walkthrough", 86, "build progress"],
-  ["What this place is for", "mission-led", "meaning", "steady", "talking-to-camera", 91, "why Still Haven matters"],
-  ["Map to milestone", "timeline opener", "clarity", "quick", "photo montage", 88, "milestone updates, educational"],
-  ["Local weather mood clip", "scene setting", "groundedness", "slow", "b-roll montage", 76, "Central Texas storytelling"],
-  ["Credibility receipt", "evidence-led", "trust", "medium", "walkthrough", 89, "trust / credibility posts"],
-  ["Common misconception", "myth vs reality", "clarity", "medium", "talking-to-camera", 83, "educational"],
-  ["One reason to care", "single-point hook", "emotional relevance", "quick", "talking-to-camera", 81, "emotionally strong, donor support"]
+  ["raw process reveal", "truth-first opener", "credibility", "measured", "Shows real work without overpromising", "Here’s the actual status on-site today.", "progress update, educational", 90],
+  ["before/after sequencing", "contrast hook", "satisfaction", "quick open", "Visual contrast earns attention fast", "Two shots. Same place, different stage.", "before/after, milestone", 85],
+  ["founder memo", "direct address", "trust", "steady", "Founder voice increases authenticity", "I want to be transparent about this phase.", "founder story, trust", 92],
+  ["ambient + text minimalism", "cinematic cold open", "calm", "slow", "Calm pacing matches premium restorative brand", "No soundtrack needed for this one.", "calm cinematic", 88],
+  ["FAQ response", "question-led", "clarity", "medium", "Answers friction directly", "You asked where funds go, so here it is.", "donor support, educational", 89],
+  ["weekly checkpoint", "timeline opener", "confidence", "medium", "Consistency builds credibility", "Week update: one step forward.", "build progress", 87],
+  ["expectation reset", "myth-vs-reality", "integrity", "steady", "Reduces hype and reinforces trust", "What this is not: a finished retreat.", "trust / credibility posts", 93],
+  ["local partner focus", "human lens", "community", "medium", "Local ties increase authenticity", "This local partner changed our timeline.", "Central Texas storytelling", 83],
+  ["quiet luxury framing", "minimal reveal", "aspiration", "slow", "Premium tone without exaggeration", "Simple, calm, intentional.", "quiet luxury, cinematic", 80],
+  ["line-item support", "specificity hook", "confidence", "medium", "Specificity improves donor trust", "Here is exactly what this phase funds.", "donor support ask", 94],
+  ["3-shot story", "micro narrative", "completion", "quick", "Short narratives retain watch time", "Three moments from one workday.", "pacing, transformation", 79],
+  ["lesson learned", "reflection hook", "humility", "steady", "Founder reflection improves bond", "One thing I learned this week.", "founder story", 90],
+  ["soundscape-first", "audio mood", "calm", "slow", "Immersion increases emotional clarity", "Listen first, then look.", "peaceful cinematic", 78],
+  ["on-site demo", "show-don't-tell", "confidence", "medium", "Demonstration improves specificity", "This is what changed physically today.", "build progress", 86],
+  ["mission reminder", "purpose-led", "meaning", "steady", "Re-centers why the project exists", "This project exists for one reason.", "why it matters", 91],
+  ["milestone map", "roadmap hook", "clarity", "quick", "Roadmaps reduce uncertainty", "Here is where this sits in Phase 1.", "milestone updates", 88],
+  ["weather atmosphere", "scene-setter", "grounded", "slow", "Location texture deepens identity", "Central Texas at first light.", "location-based", 77],
+  ["credibility receipt", "evidence-led", "trust", "medium", "Receipts outperform vague claims", "No pitch, just proof.", "trust / credibility posts", 89],
+  ["misconception fix", "clarify hook", "clarity", "medium", "Removes confusion quickly", "A quick correction about this project.", "educational", 84],
+  ["single reason to care", "pointed hook", "relevance", "quick", "Single-point framing improves retention", "If you remember one thing, make it this.", "emotionally strong", 82]
 ].map((t, i) => ({
   id: `trend-${i + 1}`,
-  trendPhrase: t[0], hookStyle: t[1], emotionalAngle: t[2], pacingType: t[3],
-  formatType: t[4], whyItWorks: `${t[0]} performs because it quickly communicates relevance without overstatement.`,
-  exampleOpeningLine: seededHooks[i % seededHooks.length], fitScore: t[5], tags: t[6]
+  trendPhrase: t[0], hookStyle: t[1], emotionalAngle: t[2], pacingType: t[3], whyItWorks: t[4],
+  exampleOpeningLine: t[5], tags: t[6], stillHavenFitScore: t[7]
 }));
 
-const defaultPhotoAnchor = "Reference the creator's provided smiling golden-hour portrait as recurring visual continuity in each video.";
+const defaultPhotoAnchor = "Reference the creator's provided smiling golden-hour portrait as recurring visual continuity.";
 
 const today = new Date();
-function isoDay(offset) {
+const isoDay = (offset) => {
   const d = new Date(today);
   d.setDate(d.getDate() + offset);
   return d.toISOString().slice(0, 10);
+};
+
+const roleByAudience = { donor: "donor-facing", guest: "guest-facing", local: "brand-building", mixed: "brand-building" };
+
+function scoreTraits({ hook, trend, bucket, mood, role }) {
+  const hookStrength = 65 + Math.min(30, Math.floor(hook.length / 4));
+  const emotionalClarity = trend.stillHavenFitScore - 4 + (mood === "calm" || mood === "restorative" ? 6 : 0);
+  const curiosity = hook.includes("?") ? 88 : 74;
+  const specificity = hook.includes("Phase 1") || hook.includes("week") ? 86 : 72;
+  const founderAuthenticity = bucket === "founder story" ? 91 : 78;
+  const visualContrast = bucket === "before/after" ? 88 : 75;
+  const transformationPotential = bucket === "milestone updates" ? 87 : 74;
+  const pacingFit = trend.pacingType === "slow" && mood === "calm" ? 90 : 79;
+  const calmCinematicFit = bucket === "peaceful cinematic content" ? 92 : 78;
+  const donorFit = role === "donor-facing" ? 89 : 75;
+  const guestFit = role === "guest-facing" ? 88 : 76;
+  const localStoryFit = bucket === "Central Texas storytelling" ? 90 : 74;
+
+  const brandFit = Math.round((emotionalClarity + founderAuthenticity + calmCinematicFit) / 3);
+  const audienceFit = Math.round((donorFit + guestFit + localStoryFit) / 3);
+  const trendPatternScore = trend.stillHavenFitScore;
+  const overallStrengthScore = Math.round((hookStrength + brandFit + audienceFit + trendPatternScore + specificity + curiosity) / 6);
+
+  return {
+    hookStrength, emotionalClarity, curiosity, specificity, founderAuthenticity, visualContrast,
+    transformationPotential, pacingFit, calmCinematicFit, donorFit, guestFit, localStoryFit,
+    brandFit, audienceFit, trendPatternScore, overallStrengthScore
+  };
 }
 
 function generateSeedIdeas() {
-  const templates = [
-    ["Phase 1 cost clarity", "donor support ask", "donor", "Explain Phase 1 funding scope", "talking-to-camera"],
-    ["Weekly build walkthrough", "build progress", "brand", "Document milestone progress", "walkthrough"],
-    ["Sunrise over the silos", "property visuals", "guest", "Educate future guests", "b-roll montage"],
-    ["Why this project exists", "why Still Haven matters", "brand", "Strengthen brand credibility", "talking-to-camera"],
-    ["Veteran discipline in design", "veteran-owned business journey", "brand", "Strengthen brand credibility", "interview cut"],
-    ["Local craftsmanship highlight", "Central Texas storytelling", "local", "Invite local support", "interview cut"],
-    ["Quiet night atmosphere", "peaceful cinematic content", "guest", "Educate future guests", "drone"],
-    ["Future retreat intent", "what this place will become", "guest", "Educate future guests", "photo montage"],
-    ["Milestone checkpoint", "milestone updates", "donor", "Build donor trust", "talking-to-camera"],
-    ["Receipts and realities", "trust / credibility posts", "donor", "Build donor trust", "walkthrough"],
-    ["Founder weekly memo", "founder story", "brand", "Strengthen brand credibility", "talking-to-camera"]
+  const base = [
+    ["Phase 1 scope check", "donor support ask", "donor", "Clarify Phase 1 scope", "talking-to-camera"],
+    ["Build walkthrough", "build progress", "mixed", "Document milestone progress", "walkthrough"],
+    ["Sunrise property frame", "property visuals", "guest", "Educate future guests", "drone"],
+    ["Why this matters", "what this place will become", "mixed", "Reinforce founder credibility", "talking-to-camera"],
+    ["Veteran leadership note", "veteran-owned business journey", "mixed", "Reinforce founder credibility", "interview cut"],
+    ["Central Texas partner", "Central Texas storytelling", "local", "Invite local support", "interview cut"],
+    ["Quiet evening reel", "peaceful cinematic content", "guest", "Educate future guests", "b-roll montage"],
+    ["Milestone ledger", "milestone updates", "donor", "Build donor trust", "photo montage"],
+    ["Trust receipt", "trust / credibility posts", "donor", "Build donor trust", "walkthrough"],
+    ["Founder field note", "founder story", "mixed", "Reinforce founder credibility", "talking-to-camera"]
   ];
 
   const ideas = [];
-  for (let i = 0; i < 33; i += 1) {
-    const base = templates[i % templates.length];
-    const status = statuses[i % statuses.length];
-    const planned = status === "archived" ? "" : isoDay((i % 24) - 5);
-    const posted = status === "posted" ? isoDay(-(i % 28) - 1) : "";
-    const hook = seededHooks[i % seededHooks.length];
-    const cta = donorCTAs[i % donorCTAs.length];
-    const mood = moods[i % moods.length];
+  for (let i = 0; i < 34; i += 1) {
+    const b = base[i % base.length];
+    const state = workflowStates[i % workflowStates.length];
     const trend = trendLab[i % trendLab.length];
+    const hook = seededHooks[i % seededHooks.length];
+    const mood = moods[i % moods.length];
+    const role = roleByAudience[b[2]];
+    const scores = scoreTraits({ hook, trend, bucket: b[1], mood, role });
     ideas.push({
       id: `idea-${i + 1}`,
-      title: `${base[0]} #${i + 1}`,
-      contentBucket: base[1],
-      audienceType: base[2],
-      objective: base[3],
+      title: `${b[0]} #${i + 1}`,
+      contentBucket: b[1],
+      audienceType: b[2],
+      audienceRole: role,
+      objective: b[3],
       hook,
-      caption: cinematicCaptions[i % cinematicCaptions.length],
-      cta,
-      shotList: `1) Establishing property frame. 2) Specific detail tied to ${base[1]}. 3) Close with next Phase 1 step.`,
-      voiceoverScript: `${founderOpenings[i % founderOpenings.length]} Today we are focused on ${base[0].toLowerCase()} while staying transparent about where we are in development.`,
-      onScreenText: `Still Haven · Phase 1 update · ${base[0]}`,
+      caption: peacefulCaptions[i % peacefulCaptions.length],
+      cta: donorCTAs[i % donorCTAs.length],
+      shotList: `1) Establishing frame. 2) Detail tied to ${b[1]}. 3) Phase 1 next step close.`,
+      voiceoverScript: `${founderOpenings[i % founderOpenings.length]} This update focuses on ${b[0].toLowerCase()} and stays accurate to project-in-development reality.`,
+      onScreenText: `Still Haven · Phase 1 · ${b[0]}`,
       visualMood: mood,
-      assetTypeNeeded: base[4],
-      notes: "Project in development; keep claims factual and timeline-conscious.",
-      status,
-      dateCreated: isoDay(-40 + i),
-      plannedPostDate: planned,
-      postedDate: posted,
-      phase: "Phase 1",
-      milestone: `M${(i % 5) + 1}`,
+      assetTypeNeeded: b[4],
+      notes: "No overpromising. Keep scope grounded.",
+      status: state,
+      approved: ["approved", "ready to produce", "produced", "posted", "archived"].includes(state),
+      dateCreated: isoDay(-45 + i),
+      plannedPostDate: state === "archived" ? "" : isoDay((i % 27) - 6),
+      postedDate: state === "posted" ? isoDay(-(i % 14) - 1) : "",
       trendPatternUsed: trend.trendPhrase,
-      confidenceScore: 74 + (i % 20),
+      scores,
+      overallStrengthScore: scores.overallStrengthScore,
+      performanceRationale: `${trend.whyItWorks} It aligns with ${mood} tone and ${role} messaging needs.`,
       photoAnchor: defaultPhotoAnchor
     });
   }
   return ideas;
 }
 
-const seedState = {
-  weeklyTarget: 5,
-  photoAnchor: defaultPhotoAnchor,
-  ideas: generateSeedIdeas()
-};
-
-let state = loadState();
+const seedState = { weeklyTarget: 5, photoAnchor: defaultPhotoAnchor, ideas: generateSeedIdeas() };
 
 function loadState() {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (parsed && Array.isArray(parsed.ideas)) return parsed;
-  } catch (err) {
-    console.warn("State load failed, using seed.", err);
+  } catch (e) {
+    console.warn(e);
   }
   return structuredClone(seedState);
 }
 
-function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-}
-
+let state = loadState();
 const $ = (id) => document.getElementById(id);
-
-function uniqueOptions(values) {
-  return ["all", ...new Set(values)].filter(Boolean);
-}
+const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+const unique = (arr) => ["all", ...new Set(arr)];
 
 function fillSelect(id, options) {
   const el = $(id);
   el.innerHTML = "";
-  options.forEach((opt) => {
-    const o = document.createElement("option");
-    o.value = opt;
-    o.textContent = opt;
-    el.appendChild(o);
+  options.forEach((o) => {
+    const opt = document.createElement("option");
+    opt.value = o;
+    opt.textContent = o;
+    el.appendChild(opt);
   });
 }
 
 function initSelectors() {
-  fillSelect("filterBucket", uniqueOptions(state.ideas.map((i) => i.contentBucket)));
-  fillSelect("filterStatus", ["all", ...statuses]);
-  fillSelect("filterAudience", uniqueOptions(state.ideas.map((i) => i.audienceType)));
-  fillSelect("filterAsset", uniqueOptions(state.ideas.map((i) => i.assetTypeNeeded)));
+  fillSelect("filterBucket", unique(state.ideas.map((i) => i.contentBucket)));
+  fillSelect("filterStatus", ["all", ...workflowStates]);
+  fillSelect("filterAudience", unique(state.ideas.map((i) => i.audienceType)));
+  fillSelect("filterRole", ["all", ...audienceRoles]);
+  fillSelect("filterAsset", unique(state.ideas.map((i) => i.assetTypeNeeded)));
 
   fillSelect("genBucket", contentBuckets);
-  fillSelect("genAudience", audiences);
+  fillSelect("genAudience", audienceTypes);
+  fillSelect("genRole", audienceRoles);
   fillSelect("genMood", moods);
   fillSelect("genObjective", objectives);
-  fillSelect("genLength", lengths);
   fillSelect("genAsset", assetTypes);
+  fillSelect("genLength", lengths);
 }
 
-function applyFilters(ideas = state.ideas) {
+function canTransition(from, to, approved) {
+  const idxFrom = workflowStates.indexOf(from);
+  const idxTo = workflowStates.indexOf(to);
+  if (idxTo < idxFrom) return true;
+  if (from === to) return true;
+  if (to === "ready to produce" && !approved) return false;
+  if (to === "produced" && from !== "ready to produce") return false;
+  if (to === "posted" && from !== "produced") return false;
+  return idxTo - idxFrom <= 1;
+}
+
+function applyFilters() {
   const bucket = $("filterBucket").value;
   const status = $("filterStatus").value;
   const audience = $("filterAudience").value;
+  const role = $("filterRole").value;
   const asset = $("filterAsset").value;
-
-  return ideas.filter((i) =>
+  return state.ideas.filter((i) =>
     (bucket === "all" || i.contentBucket === bucket) &&
     (status === "all" || i.status === status) &&
     (audience === "all" || i.audienceType === audience) &&
+    (role === "all" || i.audienceRole === role) &&
     (asset === "all" || i.assetTypeNeeded === asset)
   );
 }
 
 function renderKpis() {
-  const upcoming = state.ideas.filter((i) => i.plannedPostDate && i.status !== "posted" && i.status !== "archived");
-  const posted = state.ideas.filter((i) => i.status === "posted");
-  const target = Number($("weeklyTarget").value || state.weeklyTarget);
-
   const cards = [
     ["Total ideas", state.ideas.length],
-    ["Upcoming posts", upcoming.length],
-    ["Posted", posted.length],
-    ["Target / week", target],
-    ["Drafted", state.ideas.filter((i) => i.status === "drafted").length],
-    ["Ready", state.ideas.filter((i) => i.status === "ready").length]
+    ["Needs approval", state.ideas.filter((i) => !i.approved && ["idea", "draft", "review"].includes(i.status)).length],
+    ["Approved", state.ideas.filter((i) => i.approved).length],
+    ["Ready to produce", state.ideas.filter((i) => i.status === "ready to produce").length],
+    ["Produced", state.ideas.filter((i) => i.status === "produced").length],
+    ["Posted (manual only)", state.ideas.filter((i) => i.status === "posted").length],
+    ["Target / week", Number($("weeklyTarget").value || 5)]
   ];
-
   $("kpiCards").innerHTML = cards.map((c) => `<article class="kpi"><div class="label">${c[0]}</div><div class="value">${c[1]}</div></article>`).join("");
 }
 
-function renderDashboardLists() {
-  const byPlanned = [...state.ideas]
-    .filter((i) => i.plannedPostDate)
-    .sort((a, b) => a.plannedPostDate.localeCompare(b.plannedPostDate));
+function renderLists() {
+  const upcoming = [...state.ideas].filter((i) => i.plannedPostDate).sort((a, b) => a.plannedPostDate.localeCompare(b.plannedPostDate));
+  $("upcomingList").innerHTML = upcoming.slice(0, 10).map((i) => `<li>${i.plannedPostDate} · ${i.title} · ${i.status}</li>`).join("") || "<li>No planned posts.</li>";
 
-  $("upcomingList").innerHTML = byPlanned.slice(0, 10).map((i) => `<li>${i.plannedPostDate} · ${i.title}</li>`).join("") || "<li>No scheduled posts.</li>";
-
-  const recent = [...state.ideas]
-    .filter((i) => i.postedDate)
-    .sort((a, b) => b.postedDate.localeCompare(a.postedDate));
+  const recent = [...state.ideas].filter((i) => i.postedDate).sort((a, b) => b.postedDate.localeCompare(a.postedDate));
   $("recentList").innerHTML = recent.slice(0, 8).map((i) => `<li>${i.postedDate} · ${i.title}</li>`).join("") || "<li>No posted history yet.</li>";
 
-  const drafts = state.ideas.filter((i) => ["idea", "drafted"].includes(i.status));
-  $("draftList").innerHTML = drafts.slice(0, 8).map((i) => `<li>${i.title} · ${i.contentBucket}</li>`).join("") || "<li>No drafts waiting.</li>";
+  const queue = state.ideas.filter((i) => ["draft", "review"].includes(i.status));
+  $("draftList").innerHTML = queue.slice(0, 8).map((i) => `<li>${i.title} · ${i.status} · ${i.approved ? "approved" : "unapproved"}</li>`).join("") || "<li>Queue is clear.</li>";
 }
 
 function calculateWarnings() {
   const warnings = [];
-  const scheduledWeek = state.ideas.filter((i) => i.plannedPostDate && i.plannedPostDate <= isoDay(7));
-  const supportAsks = scheduledWeek.filter((i) => i.contentBucket === "donor support ask").length;
-  if (supportAsks > 2) warnings.push("Too many support asks this week (more than 2).");
-
-  const progressCount = scheduledWeek.filter((i) => i.contentBucket === "build progress").length;
-  if (progressCount < 1) warnings.push("Not enough progress content in the next week.");
-
-  const founderMonth = state.ideas.filter((i) => i.contentBucket === "founder story" && i.plannedPostDate && i.plannedPostDate <= isoDay(30)).length;
-  if (founderMonth < 2) warnings.push("Founder story underused this month.");
-
-  const localStory = state.ideas.filter((i) => i.contentBucket === "Central Texas storytelling" && i.plannedPostDate && i.plannedPostDate <= isoDay(30)).length;
-  if (localStory < 2) warnings.push("Too little Central Texas storytelling this month.");
-
-  const ordered = [...state.ideas].sort((a, b) => (a.plannedPostDate || "9999").localeCompare(b.plannedPostDate || "9999"));
-  for (let i = 0; i < ordered.length - 2; i += 1) {
-    const run = ordered.slice(i, i + 3);
-    if (run.every((r) => r.contentBucket === "donor support ask")) {
-      warnings.push("Three donor support asks in a row detected.");
-      break;
-    }
-    if (run.every((r) => r.contentBucket === "founder story")) {
-      warnings.push("Three founder-story posts in a row detected.");
-      break;
-    }
-  }
+  const nextWeek = state.ideas.filter((i) => i.plannedPostDate && i.plannedPostDate <= isoDay(7));
+  if (nextWeek.filter((i) => i.contentBucket === "donor support ask").length > 2) warnings.push("Too many support asks planned this week.");
+  if (nextWeek.filter((i) => i.contentBucket === "build progress").length < 1) warnings.push("Not enough build-progress content in next week.");
+  if (state.ideas.filter((i) => i.contentBucket === "founder story" && i.plannedPostDate <= isoDay(30)).length < 2) warnings.push("Founder story underused this month.");
+  if (state.ideas.filter((i) => i.contentBucket === "Central Texas storytelling" && i.plannedPostDate <= isoDay(30)).length < 2) warnings.push("Central Texas storytelling is too light this month.");
+  if (state.ideas.some((i) => i.status === "ready to produce" && !i.approved)) warnings.push("Approval guardrail violation detected: unapproved content marked ready.");
   return warnings;
 }
 
 function renderWarnings() {
   const warnings = calculateWarnings();
-  $("warningList").innerHTML = warnings.length
-    ? warnings.map((w) => `<li>${w}</li>`).join("")
-    : "<li>Balance checks are healthy right now.</li>";
+  $("warningList").innerHTML = warnings.length ? warnings.map((w) => `<li>${w}</li>`).join("") : "<li>Workflow and content balance look healthy.</li>";
 }
 
-function renderLibraryTable() {
-  const filtered = applyFilters();
-  const tbody = $("libraryTable").querySelector("tbody");
-  $("libraryCount").textContent = `${filtered.length} items shown`;
+function approvalChip(i) {
+  return i.approved
+    ? '<span class="approval-chip chip-approved">approved</span>'
+    : '<span class="approval-chip chip-unapproved">unapproved</span>';
+}
 
-  tbody.innerHTML = filtered.map((i) => `
-    <tr>
+function renderLibrary() {
+  const rows = applyFilters();
+  $("libraryCount").textContent = `${rows.length} items shown`;
+  const tbody = $("libraryTable").querySelector("tbody");
+  tbody.innerHTML = rows.map((i) => `
+    <tr class="${i.approved ? "approved" : "unapproved"}">
       <td>${i.title}</td>
       <td>${i.contentBucket}</td>
-      <td>${i.audienceType}</td>
-      <td>${i.objective}</td>
-      <td>
-        <select data-action="status" data-id="${i.id}">
-          ${statuses.map((s) => `<option value="${s}" ${s === i.status ? "selected" : ""}>${s}</option>`).join("")}
-        </select>
-      </td>
+      <td>${i.audienceRole}</td>
+      <td><select data-action="status" data-id="${i.id}">${workflowStates.map((s) => `<option value="${s}" ${s === i.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+      <td>${approvalChip(i)}</td>
       <td>${i.plannedPostDate || "—"}</td>
       <td>${i.postedDate || "—"}</td>
       <td>
+        <button class="small-btn" data-action="approve" data-id="${i.id}">${i.approved ? "Unapprove" : "Approve"}</button>
         <button class="small-btn" data-action="view" data-id="${i.id}">View</button>
         <button class="small-btn" data-action="copy" data-id="${i.id}">Copy</button>
       </td>
@@ -358,132 +360,132 @@ function renderLibraryTable() {
   `).join("");
 }
 
-function ideaDetailHTML(i) {
+function detailHTML(i) {
   return `
     <strong>${i.title}</strong><br>
-    <b>Bucket:</b> ${i.contentBucket} · <b>Audience:</b> ${i.audienceType} · <b>Status:</b> ${i.status}<br>
+    <b>Status:</b> ${i.status} · <b>Approval:</b> ${i.approved ? "approved" : "unapproved"}<br>
+    <b>Bucket:</b> ${i.contentBucket} · <b>Audience:</b> ${i.audienceType} · <b>Role:</b> ${i.audienceRole}<br>
     <b>Objective:</b> ${i.objective}<br>
     <b>Hook:</b> ${i.hook}<br>
     <b>Caption:</b> ${i.caption}<br>
     <b>CTA:</b> ${i.cta}<br>
-    <b>Shot list:</b> ${i.shotList}<br>
     <b>Voiceover:</b> ${i.voiceoverScript}<br>
-    <b>On-screen text:</b> ${i.onScreenText}<br>
-    <b>Mood:</b> ${i.visualMood} · <b>Asset:</b> ${i.assetTypeNeeded}<br>
-    <b>Phase/Milestone:</b> ${i.phase} · ${i.milestone}<br>
-    <b>Trend pattern:</b> ${i.trendPatternUsed} · <b>Confidence:</b> ${i.confidenceScore}<br>
-    <b>Photo anchor:</b> ${i.photoAnchor}<br>
-    <b>Notes:</b> ${i.notes}
+    <b>Trend:</b> ${i.trendPatternUsed}<br>
+    <b>Scores:</b> Hook ${i.scores.hookStrength}, Brand ${i.scores.brandFit}, Audience ${i.scores.audienceFit}, Trend ${i.scores.trendPatternScore}, Overall ${i.overallStrengthScore}<br>
+    <b>Why it may perform:</b> ${i.performanceRationale}
   `;
 }
 
 function renderPlanner() {
-  const week = state.ideas
-    .filter((i) => i.plannedPostDate && i.plannedPostDate <= isoDay(7))
-    .sort((a, b) => a.plannedPostDate.localeCompare(b.plannedPostDate));
+  const week = state.ideas.filter((i) => i.plannedPostDate && i.plannedPostDate <= isoDay(7)).sort((a, b) => a.plannedPostDate.localeCompare(b.plannedPostDate));
   $("weekPlan").innerHTML = week.map((i) => `<li>${i.plannedPostDate} · ${i.title} · ${i.status}</li>`).join("") || "<li>No entries this week.</li>";
 
-  const month = state.ideas
-    .filter((i) => i.plannedPostDate && i.plannedPostDate <= isoDay(30))
-    .sort((a, b) => a.plannedPostDate.localeCompare(b.plannedPostDate));
-  $("monthPlan").innerHTML = month.map((i) => `<li>${i.plannedPostDate} · ${i.contentBucket} · ${i.title}</li>`).join("") || "<li>No entries this month.</li>";
+  const month = state.ideas.filter((i) => i.plannedPostDate && i.plannedPostDate <= isoDay(30)).sort((a, b) => a.plannedPostDate.localeCompare(b.plannedPostDate));
+  $("monthPlan").innerHTML = month.map((i) => `<li>${i.plannedPostDate} · ${i.contentBucket} · ${i.status}</li>`).join("") || "<li>No entries this month.</li>";
 
-  $("statusBoard").innerHTML = statuses.map((s) => {
-    const ideas = state.ideas.filter((i) => i.status === s).slice(0, 8);
-    return `<article class="board-col"><h4>${s.toUpperCase()}</h4><ul>${ideas.map((i) => `<li>${i.title}</li>`).join("") || "<li>—</li>"}</ul></article>`;
+  $("statusBoard").innerHTML = workflowStates.map((s) => {
+    const items = state.ideas.filter((i) => i.status === s).slice(0, 8);
+    return `<article class="board-col"><h4>${s.toUpperCase()}</h4><ul>${items.map((i) => `<li>${i.title}</li>`).join("") || "<li>—</li>"}</ul></article>`;
   }).join("");
 }
 
-function scoreHook(bucket, audience, trend) {
-  const scroll = Math.min(99, 62 + Math.floor(trend.fitScore / 3));
-  const brandFit = trend.fitScore;
-  const donorFit = audience === "donor" ? Math.min(99, trend.fitScore + 5) : trend.fitScore - 8;
-  const guestFit = audience === "guest" ? Math.min(99, trend.fitScore + 6) : trend.fitScore - 6;
-  const localFit = bucket === "Central Texas storytelling" ? Math.min(99, trend.fitScore + 7) : trend.fitScore - 4;
-  return { scroll, brandFit, donorFit, guestFit, localFit };
+let generated = { hooks: [], caption: "", voiceover: "", scorePack: null, trend: null };
+
+function getGenContext() {
+  return {
+    bucket: $("genBucket").value,
+    audience: $("genAudience").value,
+    role: $("genRole").value,
+    mood: $("genMood").value,
+    objective: $("genObjective").value,
+    asset: $("genAsset").value,
+    length: $("genLength").value
+  };
 }
 
-function generateIdeaPack() {
-  const bucket = $("genBucket").value;
-  const audience = $("genAudience").value;
-  const mood = $("genMood").value;
-  const objective = $("genObjective").value;
-  const length = $("genLength").value;
-  const assetType = $("genAsset").value;
+function generateHooks() {
+  const ctx = getGenContext();
   const trend = trendLab[Math.floor(Math.random() * trendLab.length)];
-  const hook = seededHooks[Math.floor(Math.random() * seededHooks.length)];
+  const hooks = seededHooks.sort(() => 0.5 - Math.random()).slice(0, 3);
+  const scores = hooks.map((h) => ({ hook: h, scores: scoreTraits({ hook: h, trend, bucket: ctx.bucket, mood: ctx.mood, role: ctx.role }) }));
+  generated.hooks = hooks;
+  generated.scorePack = scores[0].scores;
+  generated.trend = trend;
+
+  $("hookOutput").innerHTML = scores.map((entry, idx) => `
+    <article class="result">
+      <strong>Hook option ${idx + 1}</strong><br>${entry.hook}<br>
+      Scroll-stopping: ${entry.scores.hookStrength} · Brand fit: ${entry.scores.brandFit} · Donor fit: ${entry.scores.donorFit} · Guest fit: ${entry.scores.guestFit}
+    </article>
+  `).join("") + `<article class="result"><strong>Trend pattern influence</strong><br>${trend.trendPhrase} · ${trend.hookStyle} · Fit ${trend.stillHavenFitScore}</article>`;
+}
+
+function generateCaption() {
+  const ctx = getGenContext();
   const cta = donorCTAs[Math.floor(Math.random() * donorCTAs.length)];
-  const caption = cinematicCaptions[Math.floor(Math.random() * cinematicCaptions.length)];
-  const founderOpen = founderOpenings[Math.floor(Math.random() * founderOpenings.length)];
-  const scores = scoreHook(bucket, audience, trend);
+  const base = peacefulCaptions[Math.floor(Math.random() * peacefulCaptions.length)];
+  generated.caption = `${base} ${ctx.role === "donor-facing" ? cta : "Follow for grounded weekly updates from the property."}`;
+  $("captionOutput").innerHTML = `<article class="result"><strong>Caption</strong><br>${generated.caption}</article><article class="result"><strong>CTA</strong><br>${cta}</article>`;
+}
 
-  const pack = {
-    conceptTitle: `${bucket} · ${objective}`,
-    hook,
-    audience,
-    objective,
-    shotList: `Frame 1: property context. Frame 2: specific ${bucket} detail. Frame 3: one Phase 1 next-step close.`,
-    onScreenText: `Still Haven · ${bucket} · ${length}`,
-    caption: `${caption} ${audience === "donor" ? cta : "Follow for grounded weekly updates from the property."}`,
-    cta,
-    voiceoverScript: `${founderOpen} This ${length} update focuses on ${bucket} for a ${audience}-facing objective: ${objective}. We stay clear that Still Haven is in development and this phase centers on first silo activation.`,
-    mood,
-    contentBucket: bucket,
-    trendPatternUsed: trend.trendPhrase,
-    confidenceScore: Math.round((scores.brandFit + scores.scroll) / 2),
-    photoAnchor: state.photoAnchor,
-    scores
-  };
+function generateVoiceover() {
+  const ctx = getGenContext();
+  const opening = founderOpenings[Math.floor(Math.random() * founderOpenings.length)];
+  generated.voiceover = `${opening} This ${ctx.length} update focuses on ${ctx.bucket} for ${ctx.role} communication. Still Haven remains in development, and Phase 1 is the current operational focus. ${state.photoAnchor}`;
 
-  $("generatedOutput").innerHTML = `
-    <article class="result"><strong>Concept title</strong><br>${pack.conceptTitle}</article>
-    <article class="result"><strong>Hook</strong><br>${pack.hook}</article>
-    <article class="result"><strong>Caption</strong><br>${pack.caption}</article>
-    <article class="result"><strong>Voiceover (${length})</strong><br>${pack.voiceoverScript}</article>
-    <article class="result"><strong>Shot list / On-screen text</strong><br>${pack.shotList}<br><b>On-screen:</b> ${pack.onScreenText}</article>
-    <article class="result"><strong>Output metadata</strong><br>
-      <b>Audience:</b> ${pack.audience}<br>
-      <b>Objective:</b> ${pack.objective}<br>
-      <b>Mood:</b> ${pack.mood}<br>
-      <b>Bucket:</b> ${pack.contentBucket}<br>
-      <b>Trend pattern used:</b> ${pack.trendPatternUsed}<br>
-      <b>Confidence score:</b> ${pack.confidenceScore}<br>
-      <b>Photo anchor:</b> ${pack.photoAnchor}
+  const trend = generated.trend || trendLab[0];
+  const scorePack = generated.scorePack || scoreTraits({ hook: seededHooks[0], trend, bucket: ctx.bucket, mood: ctx.mood, role: ctx.role });
+
+  const overall = scorePack.overallStrengthScore;
+  const explanation = `${trend.whyItWorks} The script is specific to ${ctx.bucket} and keeps tone ${ctx.mood}, which supports credible retention without hype.`;
+
+  $("voiceoverOutput").innerHTML = `
+    <article class="result"><strong>Voiceover (${ctx.length})</strong><br>${generated.voiceover}</article>
+    <article class="result"><strong>Performance scorecard</strong><br>
+      Hook score: ${scorePack.hookStrength}<br>
+      Brand-fit score: ${scorePack.brandFit}<br>
+      Audience-fit score: ${scorePack.audienceFit}<br>
+      Trend-pattern score: ${scorePack.trendPatternScore}<br>
+      Overall strength score: ${overall}
     </article>
-    <article class="result"><strong>Hook scoring</strong><br>
-      Scroll-stopping: ${scores.scroll} · Brand fit: ${scores.brandFit} · Donor fit: ${scores.donorFit} · Guest fit: ${scores.guestFit} · Local-story fit: ${scores.localFit}
-    </article>
-    <button id="saveGeneratedBtn" class="btn">Save as New Content Idea</button>
+    <article class="result"><strong>Why this may perform</strong><br>${explanation}</article>
+    <button id="saveGeneratedBtn" class="btn">Save as Draft Idea</button>
   `;
 
-  const saveBtn = $("saveGeneratedBtn");
-  saveBtn.addEventListener("click", () => {
-    const newIdea = {
+  $("saveGeneratedBtn").addEventListener("click", () => {
+    const ctx2 = getGenContext();
+    const trend2 = generated.trend || trendLab[0];
+    const hook = generated.hooks[0] || seededHooks[0];
+    const scores = scoreTraits({ hook, trend: trend2, bucket: ctx2.bucket, mood: ctx2.mood, role: ctx2.role });
+
+    state.ideas.unshift({
       id: `idea-${Date.now()}`,
-      title: pack.conceptTitle,
-      contentBucket: pack.contentBucket,
-      audienceType: pack.audience,
-      objective: pack.objective,
-      hook: pack.hook,
-      caption: pack.caption,
-      cta: pack.cta,
-      shotList: pack.shotList,
-      voiceoverScript: pack.voiceoverScript,
-      onScreenText: pack.onScreenText,
-      visualMood: pack.mood,
-      assetTypeNeeded: assetType,
-      notes: "Generated in app studio.",
-      status: "idea",
+      title: `${ctx2.bucket} · ${ctx2.objective}`,
+      contentBucket: ctx2.bucket,
+      audienceType: ctx2.audience,
+      audienceRole: ctx2.role,
+      objective: ctx2.objective,
+      hook,
+      caption: generated.caption || peacefulCaptions[0],
+      cta: donorCTAs[0],
+      shotList: `1) Establishing property shot. 2) ${ctx2.bucket} detail. 3) Phase 1-specific close.`,
+      voiceoverScript: generated.voiceover,
+      onScreenText: `Still Haven · ${ctx2.bucket} · ${ctx2.length}`,
+      visualMood: ctx2.mood,
+      assetTypeNeeded: ctx2.asset,
+      notes: "Generated in-app. Approval required before production.",
+      status: "draft",
+      approved: false,
       dateCreated: isoDay(0),
       plannedPostDate: "",
       postedDate: "",
-      phase: "Phase 1",
-      milestone: "M-next",
-      trendPatternUsed: pack.trendPatternUsed,
-      confidenceScore: pack.confidenceScore,
+      trendPatternUsed: trend2.trendPhrase,
+      scores,
+      overallStrengthScore: scores.overallStrengthScore,
+      performanceRationale: `${trend2.whyItWorks} Pattern selected for ${ctx2.role} communication and ${ctx2.mood} tone.`,
       photoAnchor: state.photoAnchor
-    };
-    state.ideas.unshift(newIdea);
+    });
+
     saveState();
     initSelectors();
     renderAll();
@@ -492,64 +494,67 @@ function generateIdeaPack() {
 
 function renderTrendLab() {
   const tbody = $("trendTable").querySelector("tbody");
-  tbody.innerHTML = trendLab.map((t) => `
-    <tr>
-      <td>${t.trendPhrase}</td>
-      <td>${t.hookStyle}</td>
-      <td>${t.emotionalAngle}</td>
-      <td>${t.pacingType}</td>
-      <td>${t.formatType}</td>
-      <td>${t.fitScore}</td>
-      <td>${t.tags}</td>
-    </tr>
-  `).join("");
+  tbody.innerHTML = trendLab.map((t) => `<tr><td>${t.trendPhrase}</td><td>${t.hookStyle}</td><td>${t.emotionalAngle}</td><td>${t.pacingType}</td><td>${t.whyItWorks}</td><td>${t.exampleOpeningLine}</td><td>${t.tags}</td><td>${t.stillHavenFitScore}</td></tr>`).join("");
 }
 
-function downloadFile(filename, text, type) {
+function exportJSON() {
+  const data = JSON.stringify(applyFilters(), null, 2);
+  download("still-haven-content.json", data, "application/json");
+}
+
+function exportCSV() {
+  const rows = applyFilters();
+  const headers = ["title", "contentBucket", "audienceType", "audienceRole", "status", "approved", "plannedPostDate", "postedDate", "overallStrengthScore"];
+  const csv = [headers.join(","), ...rows.map((r) => headers.map((h) => `"${String(r[h] ?? "").replaceAll('"', '""')}"`).join(","))].join("\n");
+  download("still-haven-content.csv", csv, "text/csv");
+}
+
+function download(name, text, type) {
   const blob = new Blob([text], { type });
   const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
   URL.revokeObjectURL(url);
 }
 
-function exportFilteredJson() {
-  downloadFile("still-haven-content.json", JSON.stringify(applyFilters(), null, 2), "application/json");
-}
-
-function exportFilteredCsv() {
-  const rows = applyFilters();
-  const headers = ["title", "contentBucket", "audienceType", "objective", "status", "plannedPostDate", "postedDate", "trendPatternUsed", "confidenceScore"];
-  const csv = [headers.join(","), ...rows.map((r) => headers.map((h) => `"${String(r[h] ?? "").replaceAll('"', '""')}"`).join(","))].join("\n");
-  downloadFile("still-haven-content.csv", csv, "text/csv");
-}
-
-function handleTableEvents(event) {
+function handleLibraryEvents(event) {
   const id = event.target.dataset.id;
   const action = event.target.dataset.action;
   if (!id || !action) return;
   const idea = state.ideas.find((i) => i.id === id);
   if (!idea) return;
 
-  if (action === "view") {
-    $("ideaDetail").innerHTML = ideaDetailHTML(idea);
+  if (action === "approve") {
+    idea.approved = !idea.approved;
+    if (!idea.approved && ["approved", "ready to produce", "produced"].includes(idea.status)) {
+      idea.status = "review";
+    }
   }
-  if (action === "copy") {
-    navigator.clipboard.writeText(JSON.stringify(idea, null, 2));
-  }
+
+  if (action === "view") $("ideaDetail").innerHTML = detailHTML(idea);
+  if (action === "copy") navigator.clipboard.writeText(JSON.stringify(idea, null, 2));
+
   if (action === "status") {
-    idea.status = event.target.value;
-    if (idea.status === "posted" && !idea.postedDate) idea.postedDate = isoDay(0);
-    saveState();
-    renderAll();
+    const next = event.target.value;
+    if (!canTransition(idea.status, next, idea.approved)) {
+      event.target.value = idea.status;
+      alert("Transition blocked by approval workflow rules.");
+      return;
+    }
+    idea.status = next;
+    if (next === "approved") idea.approved = true;
+    if (next === "posted" && !idea.postedDate) idea.postedDate = isoDay(0);
   }
+
+  saveState();
+  renderAll();
 }
 
 function bindEvents() {
-  ["filterBucket", "filterStatus", "filterAudience", "filterAsset"].forEach((id) => {
-    $(id).addEventListener("change", renderLibraryTable);
+  ["filterBucket", "filterStatus", "filterAudience", "filterRole", "filterAsset"].forEach((id) => {
+    $(id).addEventListener("change", renderLibrary);
   });
   $("weeklyTarget").addEventListener("input", () => {
     state.weeklyTarget = Number($("weeklyTarget").value || 5);
@@ -560,18 +565,23 @@ function bindEvents() {
     state.photoAnchor = $("photoAnchor").value.trim() || defaultPhotoAnchor;
     saveState();
   });
-  $("libraryTable").addEventListener("change", handleTableEvents);
-  $("libraryTable").addEventListener("click", handleTableEvents);
-  $("generateIdeaBtn").addEventListener("click", generateIdeaPack);
-  $("exportJsonBtn").addEventListener("click", exportFilteredJson);
-  $("exportCsvBtn").addEventListener("click", exportFilteredCsv);
+
+  $("libraryTable").addEventListener("click", handleLibraryEvents);
+  $("libraryTable").addEventListener("change", handleLibraryEvents);
+
+  $("generateHookBtn").addEventListener("click", generateHooks);
+  $("generateCaptionBtn").addEventListener("click", generateCaption);
+  $("generateVoiceoverBtn").addEventListener("click", generateVoiceover);
+
+  $("exportJsonBtn").addEventListener("click", exportJSON);
+  $("exportCsvBtn").addEventListener("click", exportCSV);
 }
 
 function renderAll() {
   renderKpis();
   renderWarnings();
-  renderDashboardLists();
-  renderLibraryTable();
+  renderLists();
+  renderLibrary();
   renderPlanner();
   renderTrendLab();
 }
